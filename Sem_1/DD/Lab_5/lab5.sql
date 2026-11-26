@@ -1,4 +1,7 @@
 -- Exercise 1
+-- 1. Write a PL/SQL block to define a record type that contains all the columns of the Student table.
+-- Write corresponding PL/SQL code to fill in the fields with some values, and to insert the new
+-- student into the table.
 DECLARE
     TYPE t_student IS RECORD (
         S_ID           Student.S_ID%TYPE,
@@ -22,6 +25,9 @@ END;
 
 
 -- Exercise 2
+-- 2. Write a PL/SQL block to fetch the first record from the Book_title table having the number of
+-- copies greater than two into a record and display the results using DBMS_OUTPUT.
+
 DECLARE
     TYPE t_title IS RECORD (
         T_ID    Book_title.T_ID%TYPE,
@@ -47,6 +53,13 @@ END;
 
 
 -- Exercise 3
+-- 3. Write a PL/SQL block to read all rows from the Student table using a cursor into a collection of
+-- indexed table type. Then solve the following:
+-- a) Change the faculty of each student from the collection.
+-- b) Delete the students on last year of study (year 4), which have the average_mark grater
+-- than 5. For the rest increase the year of study of all the students that have average_mark
+-- greather than 5.
+-- c) Display the collection using DBMS_OUTPUT.put_line.
 DECLARE
     CURSOR c IS SELECT * FROM Student ORDER BY S_ID;
     TYPE t_students IS TABLE OF Student%ROWTYPE INDEX BY PLS_INTEGER;

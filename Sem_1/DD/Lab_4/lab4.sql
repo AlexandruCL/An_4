@@ -1,4 +1,16 @@
 -- Exercise 1
+-- 1. Write a PL/SQL block to list using dbms_output.put_line () the data of the student with a
+-- given S_ID. The format of the line should be:
+-- FirstLetterOfSurname.Name Execelent/Good AverageMark Student/SeniorStudent
+-- Year_of_study
+-- - Excelent will be chosen for AverageMark>9, Good in the rest
+-- - SeniorStudent will be printed for Year_of_study==4, Student in the rest
+-- E.g.:
+-- J.Smith Excelent 9.5 SeniorStudent 4
+-- for:
+-- S_ID Name AverageMark Year_of_study
+-- AC05 John Smith 9.5 4
+
 DECLARE
     v_sid   Student.S_ID%TYPE := :s_id;
     v_name  Student.Name%TYPE;
@@ -23,6 +35,8 @@ END;
 
 
 -- Exercise 2
+-- 2. Write a PL/SQL block to display all the book titles, and then the percentage of available
+-- books in the library
 DECLARE
     v_total      NUMBER;
     v_available  NUMBER;

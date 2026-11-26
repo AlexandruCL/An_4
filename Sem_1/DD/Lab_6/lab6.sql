@@ -1,4 +1,7 @@
 -- Exercise 1
+-- 1. Read the first five records from the student table using the WHILE LOOP, FETCH,
+-- %rowcount, and cursor. In each cycle store the returned result into PL/SQL variables and
+-- display the result (all rows) with DBMS_OUTPUT.put_line command.
 DECLARE
     CURSOR c IS SELECT S_ID, Name, Year_of_study, Faculty, Average_mark
                   FROM Student ORDER BY S_ID;
@@ -20,6 +23,9 @@ END;
 /
 
 -- Exercise 2
+-- 2. Display in console using DBMS_output.Put_line all rows from Book titles table, and the
+-- corresponding book copies. The record type will be used to temporarily store data provided
+-- by the cursor. For fetching data into cursor please use a FOR IN loop.
 DECLARE
     CURSOR c IS SELECT bt.T_ID, bt.Title, bc.B_ID, bc.Student_ID
                   FROM Book_title bt
@@ -47,6 +53,11 @@ END;
 /
 
 -- Exercise 3
+-- Change the book publisher from the Book_title table to “UPT_ORACLE” of all the books
+-- having less than 3 available (not borrowed) copies. Rows from the database will be read into
+-- a collection by the FOR IN LOOP. Change of a publisher will be made into the collection
+-- dataset and then you should update the Book_title table by using the collection data (use
+-- collection.first/last and FOR loop for iterating thru collection).
 DECLARE
     TYPE t_book IS RECORD (
         T_ID       Book_title.T_ID%TYPE,
